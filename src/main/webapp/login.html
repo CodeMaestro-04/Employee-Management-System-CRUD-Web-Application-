@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #e3f0fc, #a8c6f5 70%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        form {
+            background: #fff;
+            padding: 28px 32px;
+            border-radius: 10px;
+            box-shadow: 0 5px 24px rgba(50, 150, 222, 0.14);
+            min-width: 300px;
+        }
+        h2 {
+            text-align: center;
+            color: #235cab;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 9px 10px;
+            margin-top: 7px;
+            margin-bottom: 15px;
+            border: 1px solid #ccd5ee;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus, input[type="password"]:focus {
+            border-color: #4098e2;
+            outline: none;
+            box-shadow: 0 2px 8px #acf4ff20;
+        }
+        input[type="submit"] {
+            width: 100%;
+            padding: 10px 0;
+            font-size: 16px;
+            background: #4098e2;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+        input[type="submit"]:hover {
+            background: #327ccb;
+            transform: scale(1.05);
+        }
+        label {
+            display: block;
+            font-size: 15px;
+            color: #50587a;
+        }
+    </style>
+    <script>
+        // Add a smooth bounce animation on submit button on hover
+        document.addEventListener('DOMContentLoaded', function () {
+            var btn = document.querySelector('input[type="submit"]');
+            btn.addEventListener('mouseenter', function() {
+                btn.style.boxShadow = "0 8px 24px #4098e261";
+            });
+            btn.addEventListener('mouseleave', function() {
+                btn.style.boxShadow = "";
+            });
+        });
+    </script>
+</head>
+<body>
+    <form action="Login">
+        <h2>Employee Login</h2>
+        <label for="email">Email:</label>
+        <input type="text" name="email" id="email" required><br>
+        <label for="password">Password:</label>
+        <input type="password" name="password" id="password" required><br>
+        <input type="submit" value="Login">
+    </form>
+</body>
+</html>

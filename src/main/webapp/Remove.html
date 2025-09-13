@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Remove Employee</title>
+<style>
+    body {
+        background: linear-gradient(120deg,#ece9f7 0%, #b7d1ea 100%);
+        min-height: 100vh;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    form {
+        background: white;
+        padding: 32px 28px;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.09);
+        width: 340px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+    h2 {
+        margin-bottom: 8px;
+        color: #255c99;
+        font-weight: 600;
+        text-align: center;
+    }
+    label {
+        font-size: 1.05em;
+        color: #333;
+        margin-bottom: 8px;
+    }
+    input[type="number"] {
+        padding: 9px 13px;
+        font-size: 1.1em;
+        border: 1.5px solid #c3d1ea;
+        border-radius: 6px;
+        outline: none;
+        transition: border 0.2s, box-shadow 0.2s;
+    }
+    input[type="number"]:focus {
+        border: 1.5px solid #255c99;
+        box-shadow: 0 0 5px 0 #b7d1ea;
+        background: #edf3fa;
+    }
+    input[type="submit"] {
+        background: #255c99;
+        color: #fff;
+        padding: 10px 0;
+        font-size: 1.1em;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, box-shadow 0.2s;
+        box-shadow: 0 2px 8px rgba(87,131,211,0.08);
+    }
+    input[type="submit"]:hover, input[type="submit"]:focus {
+        background: #19436b;
+        box-shadow: 0 3px 14px 0 rgba(87,131,211,0.14);
+    }
+    .fade-success {
+        animation: fadeOut 2s forwards;
+    }
+    @keyframes fadeOut {
+        0% {opacity: 1;}
+        70% {opacity: 1;}
+        100% {opacity: 0;}
+    }
+</style>
+</head>
+<body>
+    <form id="deleteForm" action="DeleteEmployee" method="get">
+        <h2>Delete Employee</h2>
+        <label for="empid">Employee ID:</label>
+        <input type="number" id="empid" name="empid" required>
+        <input type="submit" value="Delete">
+        <!-- <div id="successMsg" style="display:none;color:#144a2b;margin-top:8px;text-align:center;font-weight:500;">
+          Employee successfully deleted!
+        </div> -->  
+        
+  </form>
+<script>
+   
+    document.getElementById('deleteForm').addEventListener('submit', function(e) {
+      //  e.preventDefault(); 
+        const msg = document.getElementById('successMsg');
+        msg.style.display = 'block';
+        msg.classList.remove('fade-success');
+        setTimeout(() => {
+            msg.classList.add('fade-success');
+        }, 700);
+        setTimeout(() => {
+            msg.style.display = 'none';
+            msg.classList.remove('fade-success');
+            document.getElementById('empid').value = '';
+        }, 2200);
+    });
+</script>
+</body>
+</html>
